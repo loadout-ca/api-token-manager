@@ -1,0 +1,40 @@
+# Compiled ruby
+*.o
+*.a
+*.so
+
+# Package files
+*.gem
+*.rspec
+.rspec_status
+
+# Ruby/Bundler
+.bundle
+vendor/bundle
+Gemfile.lock
+
+# SQLite
+*.sqlite3
+*.sqlite
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+log/
+
+# Temp files
+tmp/
+temp/
+
+# Credentials
+credentials.yml.enc
+master.key
+.env
+.env.local

@@ -1,0 +1,141 @@
+<div class="api-token-manager">
+  <div class="header">
+    <h1>API Tokens</h1>
+    <%= link_to "New Token", new_api_token_path, class: "btn btn-primary" %>
+  </div>
+
+  <% if @tokens.any? %>
+    <div class="token-list">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Token</th>
+            <th>Status</th>
+            <th>Last Used</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @tokens.each do |token| %>
+            <tr>
+              <td><strong><%= token.name %></strong></td>
+              <td><code><%= token.masked_token %></code></td>
+              <td>
+                <span class="badge <%= token.active? ? 'badge-success' : 'badge-default' %>">
+                  <%= token.active? ? 'Active' : 'Inactive' %>
+                </span>
+              </td>
+              <td>
+                <% if token.last_used_at %>
+                  <%= time_ago_in_words(token.last_used_at) %> ago
+                <% else %>
+                  <em>Never</em>
+                <% end %>
+              </td>
+              <td><%= token.created_at.strftime("%b %d, %Y") %></td>
+              <td class="actions">
+                <%= link_to "View", token, class: "btn btn-sm" %>
+                <%= button_to "Regenerate", regenerate_api_token_path(token), method: :post, class: "btn btn-sm" %>
+                <%= button_to "Delete", token, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <p>No API tokens yet. <%= link_to "Create your first token", new_api_token_path %></p>
+    </div>
+  <% end %>
+</div>
+
+<style>
+  .api-token-manager {
+    padding: 2rem;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+
+  .token-list table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .token-list th {
+    text-align: left;
+    padding: 1rem;
+    border-bottom: 2px solid #e5e7eb;
+    font-weight: 600;
+  }
+
+  .token-list td {
+    padding: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .token-list code {
+    background: #f3f4f6;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-family: monospace;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+  }
+
+  .badge-success {
+    background: #d1fae5;
+    color: #065f46;
+  }
+
+  .badge-default {
+    background: #f3f4f6;
+    color: #374151;
+  }
+
+  .actions {
+    text-align: right;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: #3b82f6;
+    color: white;
+    text-decoration: none;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    border: none;
+    font-size: 0.875rem;
+  }
+
+  .btn-primary {
+    background: #3b82f6;
+  }
+
+  .btn-danger {
+    background: #ef4444;
+  }
+
+  .btn-sm {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 2rem;
+  }
+</style>
